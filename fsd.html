@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Commerce Product Catalog</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+header{
+    background:#222;
+    color:white;
+    padding:15px;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.page{
+    display:none;
+    padding:20px;
+}
+
+.active{
+    display:block;
+}
+
+.hero{
+    text-align:center;
+    padding:50px;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.price{
+    color:green;
+    font-weight:bold;
+}
+
+button{
+    margin-top:10px;
+    padding:10px;
+    width:100%;
+    border:none;
+    background:#007bff;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#222;
+    color:white;
+    margin-top:30px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('products')">Products</a>
+        <a onclick="showPage('about')">About</a>
+    </nav>
+</header>
+
+<section id="home" class="page active">
+    <div class="hero">
+        <h1>Modern E-Commerce Store</h1>
+        <p>Professional Product Catalog Application</p>
+    </div>
+</section>
+
+<section id="products" class="page">
+    <h2>Our Products</h2>
+    <br>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="">
+            <div class="card-content">
+                <h3>Running Shoes</h3>
+                <p>Comfortable sports shoes.</p>
+                <p class="price">$99</p>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600" alt="">
+            <div class="card-content">
+                <h3>Smart Watch</h3>
+                <p>Track health and fitness.</p>
+                <p class="price">$149</p>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="">
+            <div class="card-content">
+                <h3>Headphones</h3>
+                <p>Premium sound quality.</p>
+                <p class="price">$89</p>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="about" class="page">
+    <h2>About Project</h2>
+    <br>
+    <p>
+        This E-Commerce Product Catalog demonstrates:
+    </p>
+    <ul>
+        <li>Modular Frontend Architecture</li>
+        <li>Client-Side Routing</li>
+        <li>Responsive Design</li>
+        <li>Dynamic UI Components</li>
+        <li>Performance Optimization</li>
+    </ul>
+</section>
+
+<footer>
+    <p>© 2026 E-Commerce Catalog Project</p>
+</footer>
+
+<script>
+function showPage(pageId){
+
+    document.querySelectorAll('.page').forEach(page=>{
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    history.pushState(
+        {page:pageId},
+        '',
+        '#' + pageId
+    );
+}
+
+window.onload = () => {
+    const page = location.hash.replace('#','') || 'home';
+
+    if(document.getElementById(page)){
+        showPage(page);
+    }
+};
+
+window.onpopstate = () => {
+    const page = location.hash.replace('#','') || 'home';
+
+    if(document.getElementById(page)){
+        showPage(page);
+    }
+};
+</script>
+
+</body>
+</html>
